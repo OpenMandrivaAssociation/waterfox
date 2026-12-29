@@ -20,7 +20,7 @@
 %define debug_package %{nil}
 
 Name:           waterfox
-Version:        6.7.10
+Version:        6.7.11
 Release:        1
 Summary:        Waterfox, a privacy conscious web browser
 License:        MPL-2.0
