@@ -220,9 +220,10 @@ export MOZ_INCLUDE_SOURCE_INFO=
 EOF
 # Set architecture specific options
 %ifarch x86_64 znver1
-    cat >> mozconfig << END
+cat > %{_builddir}/mozconfig.base <<'EOF'
 ac_add_options --enable-eme=widevine
 END
+%endif
 
 sed -i -e "s|@OBJDIR@|%{_builddir}/%{name}-%{version}/obj|" %{_builddir}/mozconfig.base
 
