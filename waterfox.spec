@@ -160,7 +160,6 @@ export MOZ_REQUIRE_SIGNING=
 
 # Features
 ac_add_options --enable-alsa
-ac_add_options --enable-eme=widevine
 ac_add_options --enable-jack
 ac_add_options --enable-jxl
 ac_add_options --enable-proxy-bypass-protection
@@ -219,6 +218,11 @@ export RANLIB=llvm-ranlib
 # Prevent PGO profiling error (source-repo.h has no preprocessor directives)
 export MOZ_INCLUDE_SOURCE_INFO=
 EOF
+# Set architecture specific options
+%ifarch x86_64 znver1
+    cat >> mozconfig << END
+ac_add_options --enable-eme=widevine
+END
 
 sed -i -e "s|@OBJDIR@|%{_builddir}/%{name}-%{version}/obj|" %{_builddir}/mozconfig.base
 
